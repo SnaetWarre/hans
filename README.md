@@ -18,8 +18,9 @@ it does not switch off the phone. Match details follow the gift giver's brief.
 
 ## Publish
 
-GitHub Pages serves the root files. Enable Pages with GitHub Actions as the
-build source. The Pages workflow publishes on pushes to `main` or manual runs.
+GitHub Pages serves the root files directly from `main` / `(root)` with
+“Deploy from a branch” as its source. Merging to `main` publishes the page;
+the workflow only runs validation tests. `.nojekyll` skips Jekyll processing.
 The URL, title, and link preview deliberately do not mention the match.
 The page asks search engines not to index it; the source itself is public.
 
