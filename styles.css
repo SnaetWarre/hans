@@ -30,6 +30,168 @@ button:active {
   box-shadow: 1px 1px 0 black;
 }
 
+button:focus-visible,
+input:focus-visible {
+  outline: 4px solid lime;
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+label {
+  display: block;
+  margin-block-start: 1rem;
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+input[type="text"] {
+  width: 100%;
+  margin-block-start: .4rem;
+  padding: 1rem;
+  border: 4px solid black;
+  border-radius: 0;
+  background: white;
+  color: black;
+  font: inherit;
+  font-size: 1.25rem;
+}
+
+input[aria-invalid="true"] {
+  border-color: red;
+  background: #ffd1d1;
+}
+
+.hint {
+  margin-block: .45rem 0;
+  color: #555;
+  font-size: .9rem;
+  font-style: italic;
+}
+
+.captcha-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: .75rem;
+}
+
+.captcha {
+  min-height: 5.5rem;
+  background: #00a6ff;
+  font-size: 1rem;
+}
+
+.captcha.juist {
+  background: #00aa00;
+}
+
+.jachtzone {
+  position: relative;
+  height: 14rem;
+  margin-block: 1rem;
+  border: 4px dashed red;
+  background: repeating-linear-gradient(-45deg, #fff 0 16px, #ffe0e0 16px 32px);
+  overflow: clip;
+}
+
+.ontwijk,
+.lokknop {
+  position: absolute;
+  width: auto;
+  min-width: 8rem;
+  margin: 0;
+  padding: .8rem 1rem;
+  white-space: nowrap;
+}
+
+.ontwijk {
+  inset-inline-start: 8%;
+  inset-block-start: 14%;
+  z-index: 2;
+  background: #00aa00;
+}
+
+.lokknop {
+  inset-inline-start: 50%;
+  inset-block-start: 70%;
+  background: black;
+}
+
+.jachtstatus,
+.annuleerstatus,
+.logouitleg {
+  font-size: .9rem;
+  font-weight: 900;
+  text-align: center;
+}
+
+.annuleerstatus,
+.logouitleg {
+  color: #555;
+}
+
+.ragequote {
+  padding: .7rem;
+  border: 3px dashed black;
+  background: #ffd1d1;
+  color: red;
+  font-weight: 900;
+  text-align: center;
+  transform: rotate(1deg);
+}
+
+.clublogo {
+  display: block;
+  width: min(11rem, 55vw);
+  margin: 1rem auto .25rem;
+  transform: rotate(-3deg);
+  filter: drop-shadow(5px 5px 0 black);
+}
+
+.fakepopup {
+  position: relative;
+}
+
+.nepkruis {
+  position: absolute;
+  width: 2.4rem;
+  min-width: 0;
+  height: 2.4rem;
+  margin: 0;
+  padding: 0;
+  border-width: 3px;
+  box-shadow: 3px 3px 0 black;
+  background: white;
+  color: red;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.nepkruis.boven {
+  inset-block-start: .5rem;
+  inset-inline-end: .5rem;
+}
+
+.nepkruis.onder {
+  inset-block-end: .5rem;
+  inset-inline-start: .5rem;
+}
+
+.nepdeal {
+  width: auto;
+  min-width: 9rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  background: purple;
+}
+
 .spambar {
   overflow: hidden;
   white-space: nowrap;
