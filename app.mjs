@@ -65,7 +65,7 @@ if (typeof document !== "undefined") {
     window.clearTimeout(timer);
     scherm.innerHTML = schermVoor(naam);
     scherm.dataset.stap = naam;
-    scherm.querySelector("h1")?.focus?.();
+    window.scrollTo(0, 0);
   }
 
   scherm.addEventListener("click", (event) => {
