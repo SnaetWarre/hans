@@ -76,12 +76,15 @@ input[aria-invalid="true"] { border-color: oklch(48% .18 23); }
 .reveal-kicker { color: var(--muted); font-size: .875rem; margin: 0; }
 .reveal h1 { font-size: clamp(2.2rem, 1.7rem + 2vw, 2.8rem); }
 .reveal .intro { margin-block-end: 1.25rem; }
-.pitch-art { display: block; position: relative; background: var(--accent); padding: var(--reveal-padding) var(--gutter); color: white; }
+.pitch-art { display: block; position: relative; container-type: inline-size; background: var(--accent); padding: var(--reveal-padding) var(--gutter); color: white; }
 .pitch-art::before { content: ""; position: absolute; inset: .75rem; border: 1px solid color-mix(in oklch, white 30%, transparent); border-radius: .25rem; pointer-events: none; }
 .versus { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: min(.875rem, 3vw); position: relative; text-align: center; }
 .versus strong { display: block; font-size: 1.45rem; letter-spacing: -.04em; line-height: 1.15; }
 .versus small { display: block; font-size: .75rem; margin-block-end: .35rem; }
 .versus .vs { color: var(--gold); font-size: .875rem; font-weight: 700; }
+@container (inline-size < 14rem) {
+  .versus { grid-template-columns: minmax(0, 1fr); }
+}
 .match-info { padding: var(--gutter) var(--reveal-padding); border-block-end: 2px dashed var(--border); }
 .date-time { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; font-size: 1.4rem; font-weight: 800; letter-spacing: -.04em; }
 .venue { color: var(--muted); margin-block: .5rem 0; font-size: .9375rem; }
