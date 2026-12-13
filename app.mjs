@@ -29,16 +29,16 @@ if (typeof document !== "undefined") {
   }
 
   const screens = {
-    1: () => `${title("Zo. Daar ben je eindelijk.", "Een grote doos. Een kleine QR-code.<br>Je dacht toch niet dat je er al was?")}${button("Pak mijn cadeau uit")}`,
-    2: () => inputScreen("name", "Voor wie is dit pakje?", "Even checken of de juiste mens al dat inpakpapier heeft opgeruimd.", "Je voornaam", "Tip: het staat bovenaan deze pagina.", "Dat ben ik"),
-    3: () => `${title("Ben jij een robot?", "De Kerstman moet het vragen. Nieuwe procedure.")}<div class="choices"><button type="button" class="choice" data-choice="robot" aria-pressed="false">Nee, gewoon Hans</button><button type="button" class="choice" data-choice="robot" aria-pressed="false">Alleen vóór mijn eerste koffie</button></div><p class="feedback" id="feedback" role="status" hidden></p><div id="choice-next" hidden>${button("Controle geslaagd")}</div>`,
-    4: () => `${title("Wat zou erin zitten?", "Je mag één keer gokken. De Kerstman geeft geen geld terug.")}<div class="choices"><button type="button" class="choice" data-choice="socks" aria-pressed="false">Weer een paar sokken</button><button type="button" class="choice" data-choice="mug" aria-pressed="false">Een mok met mijn naam</button><button type="button" class="choice" data-choice="surprise" aria-pressed="false">Iets waar deze doos te groot voor is</button></div><p class="feedback" id="feedback" role="status" hidden></p><div id="choice-next" hidden>${button("Ik ben benieuwd")}</div>`,
-    5: () => inputScreen("postcode", "Een kleine omweg.", "We moeten weten of je de weg kent. Wat is de postcode van Gent?", "Postcode", "Vier cijfers. De stad met de drie torens.", "Controleer mijn antwoord", "numeric"),
-    6: () => `${title("Verdorie. Nog drie knopen.", "Iemand heeft iets te enthousiast ingepakt. Tik ze één voor één los.")}<div class="knots" aria-hidden="true"><span>1</span><span>2</span><span>3</span></div><p id="knot-status" class="hint" role="status">Nog 3 knopen te gaan.</p><button class="primary" type="button" data-untie>Maak een knoop los</button>`,
-    7: () => `${title("De kleine lettertjes.", "Een cadeau van Warre komt uiteraard met voorwaarden.")}<p class="fine-print">Artikel 1. De ontvanger belooft niet te zagen over het aantal stappen dat nodig was om dit cadeau te openen.</p><form data-kind="terms" novalidate><label class="checkbox"><input type="checkbox" name="terms" aria-describedby="error"><span>Ik ga akkoord. Maar ik ga er waarschijnlijk toch iets van zeggen.</span></label><p id="error" class="error" role="alert" hidden></p><button class="primary" type="submit">Akkoord, vooruit dan</button></form>`,
-    8: () => inputScreen("ready", "Zin in een avondje weg?", "Geen sokken. Geen mok. Wel samen iets beleven. Klinkt dat goed?", "Typ JA als je erbij bent", "Twee letters. Je kunt dit, Hans.", "Absoluut"),
-    9: () => `${title("Dit is de laatste stap.", "Beloofd.<br><br>Alhoewel. Er is misschien nog één knop.")}${button("Dat meen je niet")}`,
-    10: () => `${title("Oké Hans. Het is zover.", "Genoeg geduld gehad. Genoeg knoppen ingedrukt.<br><br>Nu mag het licht even uit.")}${button("Onthul mijn cadeau")}`,
+    1: () => `${title("Awel, Hans.", "Al dat papier voor een QR-code.<br>Ik zou ook even twijfelen.")}${button("Er zal toch iets in zitten")}`,
+    2: () => inputScreen("name", "Eerst even dit.", "Voor wie is dit cadeau? Kwestie dat ik niet de verkeerde Hans lastigval.", "Je voornaam", "Niet je pincode. Gewoon je naam.", "Dat ben ik"),
+    3: () => `${title("Ben jij een robot?", "Je hebt net een QR-code gescand. Dat is alvast verdacht modern.")}<div class="choices"><button type="button" class="choice" data-choice="robot" aria-pressed="false">Nee. Gewoon Hans.</button><button type="button" class="choice" data-choice="robot" aria-pressed="false">Hans, maar licht geïrriteerd.</button></div><p class="feedback" id="feedback" role="status" hidden></p><div id="choice-next" hidden>${button("Mogen we verder?")}</div>`,
+    4: () => `${title("Wat denk je zelf?", "Wat zou erin zitten? De doos telt niet mee als cadeau.")}<div class="choices"><button type="button" class="choice" data-choice="socks" aria-pressed="false">Sokken. Het is weer zover.</button><button type="button" class="choice" data-choice="bottle" aria-pressed="false">Een fles. Dat zou nog meevallen.</button><button type="button" class="choice" data-choice="surprise" aria-pressed="false">Iets dat in een envelop paste.</button></div><p class="feedback" id="feedback" role="status" hidden></p><div id="choice-next" hidden>${button("Vertel het nu maar")}</div>`,
+    5: () => inputScreen("postcode", "Een makkelijke.", "Wat is de postcode van Gent?<br>Google dichtlaten, Hans.", "Postcode", "Vier cijfers. Begint met een 9. Nu wel, hè.", "Kloppen die cijfers?", "numeric"),
+    6: () => `${title("Nog drie knopen.", "Trek maar los. Het papier moet niet heel blijven.")}<div class="knots" aria-hidden="true"><span>1</span><span>2</span><span>3</span></div><p id="knot-status" class="hint" role="status">Nog 3 knopen te gaan.</p><button class="primary" type="button" data-untie>Maak een knoop los</button>`,
+    7: () => `${title("Even tekenen.", "Geen cadeau zonder kleine lettertjes.")}<p class="fine-print">Ik beloof deze grap volgend jaar niet tegen Warre te gebruiken.</p><form data-kind="terms" novalidate><label class="checkbox"><input type="checkbox" name="terms" aria-describedby="error"><span>Ik ga akkoord. Voorlopig.</span></label><p id="error" class="error" role="alert" hidden></p><button class="primary" type="submit">Vooruit dan</button></form>`,
+    8: () => inputScreen("ready", "Hou je agenda even vrij.", "Dit cadeau past niet in de kast.<br>Een avond op stap, zie je dat zitten?", "Typ JA om verder te gaan", "Een ja volstaat. Een speech hoeft niet.", "Ja, kom"),
+    9: () => `${title("Klaar.", "Nee, grapje. Nog één knop.<br>Je mag even zuchten.")}${button("Warre, serieus?")}`,
+    10: () => `${title("Oké. Nu echt.", "Je hebt genoeg moeten werken voor je cadeau.")}${button("Toon het nu maar")}`,
   };
 
   function updateProgress() {
@@ -84,8 +84,8 @@ if (typeof document !== "undefined") {
     app.inert = false;
     app.removeAttribute("aria-hidden");
     app.classList.add("reveal");
-    document.querySelector("#footnote").textContent = "Fijne kerst, Hans. Dit wordt er eentje om te onthouden.";
-    screen.innerHTML = `<div class="reveal-content"><p class="reveal-kicker">Verrassing, Hans.</p><h1 id="heading" tabindex="-1">Wij gaan naar de voetbal!</h1><p class="intro">Hopelijk ben je vrij op 27 december om 18u30, want jij en ik gaan naar…</p></div><div class="pitch-art"><div class="versus"><div><small>KAA</small><strong>Gent</strong></div><span class="vs">vs</span><div><small>Royal</small><strong>Antwerp FC</strong></div></div></div><div class="match-info"><div class="date-time"><span>27 december</span><span>18u30</span></div><p class="venue">Planet Group arena</p></div><div class="gift-note"><p>Twee tickets. <strong>Jij en ik.</strong><br>Een avond samen op de tribune.</p><span class="signature">Fijne kerst!<br>Van Warre, met liefde (en veel te veel knoppen).</span></div>`;
+    document.querySelector("#footnote").textContent = "De doos mag bij het oud papier.";
+    screen.innerHTML = `<div class="reveal-content"><p class="reveal-kicker">Het zijn dus geen sokken.</p><h1 id="heading" tabindex="-1">Wij gaan naar de voetbal!</h1><p class="intro">Hopelijk ben je vrij op 27 december om 18u30.<br>Want jij en ik gaan naar…</p></div><div class="pitch-art"><div class="versus"><div><small>KAA</small><strong>Gent</strong></div><span class="vs">vs</span><div><small>Royal</small><strong>Antwerp FC</strong></div></div></div><div class="match-info"><div class="date-time"><span>27 december</span><span>18u30</span></div><p class="venue">Planet Group arena</p></div><div class="gift-note"><p>Twee tickets. <strong>Eentje voor jou. Eentje voor mij.</strong><br>De doos mag thuisblijven.</p><span class="signature">Fijne kerst, Hans.<br>Warre</span></div>`;
     const replay = document.createElement("button");
     replay.className = "replay";
     replay.textContent = "Nog eens uitpakken";
@@ -93,7 +93,7 @@ if (typeof document !== "undefined") {
     replay.addEventListener("click", () => {
       replay.remove();
       app.classList.remove("reveal");
-      document.querySelector("#footnote").textContent = "Een kerstcadeau met onnodig veel stappen.";
+      document.querySelector("#footnote").textContent = "Klachten straks bij Warre.";
       step = 1;
       knots = 0;
       revealing = false;
@@ -110,7 +110,7 @@ if (typeof document !== "undefined") {
     if (target.hasAttribute("data-choice")) {
       selected = true;
       screen.querySelectorAll("[data-choice]").forEach((choice) => choice.setAttribute("aria-pressed", String(choice === target)));
-      const responses = { robot: "Klinkt menselijk genoeg. Je mag door.", socks: "Gelukkig niet. Je voeten moeten nog even wachten.", mug: "Nee. Je hebt al een naam, daar hoeft geen mok bij.", surprise: "Dat is… verdacht goed geraden." };
+      const responses = { robot: "Dat klinkt als Hans. Goedgekeurd.", socks: "Nee. Zo makkelijk kom ik er niet vanaf.", bottle: "Geen fles. Laat die doos nu maar staan.", surprise: "Ja. Maar die grote doos was toch leuker." };
       const feedback = screen.querySelector("#feedback");
       feedback.textContent = responses[target.dataset.choice];
       feedback.hidden = false;
@@ -133,7 +133,7 @@ if (typeof document !== "undefined") {
     const input = form.elements.namedItem(kind === "terms" ? "terms" : "answer");
     const valid = kind === "terms" ? input.checked : validateAnswer(kind, input.value);
     if (valid) { next(); return; }
-    const messages = { name: "Dit pakje is voor Hans. Vul Hans in om verder te gaan.", postcode: "Bijna! De postcode van Gent is 9000. Probeer die eens.", ready: "Typ JA om verder te gaan. Hoofdletters mogen, maar moeten niet.", terms: "Vink het vakje aan. De Kerstman houdt van papierwerk." };
+    const messages = { name: "Dit is voor Hans. Probeer eens met Hans.", postcode: "9000, Hans. Ik zal het deze keer voorzeggen.", ready: "Gewoon JA typen. Meer moet dat niet zijn.", terms: "Eerst dat vakje aanvinken. Daarna mag je liegen." };
     const error = form.querySelector("#error");
     error.textContent = messages[kind];
     error.hidden = false;
