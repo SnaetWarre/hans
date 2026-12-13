@@ -150,8 +150,7 @@ if (typeof document !== "undefined") {
     fout.hidden = false;
   }
 
-  scherm.addEventListener("pointerover", (event) => {
-    const knop = event.target.closest(".ontwijk");
+  function verplaatsOntwijkendeKnop(knop) {
     if (!knop || ontwekingen >= 4) return;
     const nu = performance.now();
     if (nu - laatsteOntwijking < 250) return;
@@ -170,6 +169,17 @@ if (typeof document !== "undefined") {
     ];
     status.textContent = reacties[Math.min(ontwekingen - 1, reacties.length - 1)];
     if (ontwekingen === 4) knop.textContent = "OKÉ. KLIK DAN.";
+  }
+
+  scherm.addEventListener("pointerover", (event) => {
+    verplaatsOntwijkendeKnop(event.target.closest(".ontwijk"));
+  });
+
+  scherm.addEventListener("pointerdown", (event) => {
+    const knop = event.target.closest(".ontwijk");
+    if (!knop || ontwekingen >= 4) return;
+    event.preventDefault();
+    verplaatsOntwijkendeKnop(knop);
   });
 
   scherm.addEventListener("click", (event) => {
@@ -180,7 +190,10 @@ if (typeof document !== "undefined") {
     if (actie === "start") render("naam");
     if (actie === "cookies") render("captcha");
     if (actie === "verder") render("knopjacht");
-    if (actie === "ontwijk") render("downloaden");
+    if (actie === "ontwijk") {
+      if (ontwekingen >= 4) render("downloaden");
+      else verplaatsOntwijkendeKnop(knop);
+    }
     if (actie === "sluit") render("cadeau");
     if (actie === "opnieuw") {
       ontwekingen = 0;
