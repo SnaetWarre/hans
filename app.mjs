@@ -25,7 +25,7 @@ if (typeof document !== "undefined") {
   const title = (text, description) => `<h1 id="heading" tabindex="-1">${text}</h1><p class="intro">${description}</p>`;
 
   function inputScreen(kind, heading, description, field, hint, submit, inputMode = "text") {
-    return `${title(heading, description)}<form data-kind="${kind}" novalidate><label for="answer">${field}</label><input id="answer" name="answer" type="text" inputmode="${inputMode}" ${kind === "postcode" ? 'maxlength="4" pattern="[0-9]{4}"' : 'maxlength="40"'} autocomplete="off" autocapitalize="${kind === "postcode" ? "off" : "words"}" spellcheck="false" enterkeyhint="go" aria-describedby="hint error"><p id="hint" class="hint">${hint}</p><p id="error" class="error" role="alert" hidden></p><button class="primary" type="submit">${submit}</button></form>`;
+    return `${title(heading, description)}<form data-kind="${kind}" novalidate><label for="answer">${field}</label><input id="answer" name="answer" type="text" inputmode="${inputMode}" ${kind === "postcode" ? 'pattern="[0-9]{4}"' : 'maxlength="40"'} autocomplete="off" autocapitalize="${kind === "postcode" ? "off" : "words"}" spellcheck="false" enterkeyhint="go" aria-describedby="hint error"><p id="hint" class="hint">${hint}</p><p id="error" class="error" role="alert" hidden></p><button class="primary" type="submit">${submit}</button></form>`;
   }
 
   const screens = {
