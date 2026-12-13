@@ -1,35 +1,33 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { validateAnswer, TOTAL_STEPS, BLACKOUT_MS } from "./app.mjs";
+import { DOWNLOAD_MS, TOTAL_CLICKS, schermVoor } from "./app.mjs";
 
-test("Hans can answer with whitespace or different casing", () => {
-  for (const answer of ["Hans", "hans", " HANS "]) assert.equal(validateAnswer("name", answer), true);
-  for (const answer of ["", "Warre", null]) assert.equal(validateAnswer("name", answer), false);
+test("het cadeau blijft een korte, irritante klikflow", () => {
+  assert.equal(TOTAL_CLICKS, 3);
+  assert.ok(DOWNLOAD_MS >= 1000 && DOWNLOAD_MS <= 2500);
 });
 
-test("Gent postcode is exactly 9000, not a partial number", () => {
-  assert.equal(validateAnswer("postcode", "9000"), true);
-  assert.equal(validateAnswer("postcode", " 9000 "), true);
-  for (const answer of ["2000", "9000abc", "9e3", "", "09000"]) assert.equal(validateAnswer("postcode", answer), false);
+test("de onthulling verraadt de voetbalwedstrijd", () => {
+  const cadeau = schermVoor("cadeau");
+  assert.match(cadeau, /TADAAA/i);
+  assert.match(cadeau, /KAA GENT/i);
+  assert.match(cadeau, /ROYAL ANTWERP FC/i);
+  assert.match(cadeau, /27 december/);
+  assert.match(cadeau, /18u30/);
 });
 
-test("ready answer is forgiving without accepting an empty answer", () => {
-  for (const answer of ["JA", " ja ", "Ja"]) assert.equal(validateAnswer("ready", answer), true);
-  assert.equal(validateAnswer("ready", "nee"), false);
-  assert.equal(validateAnswer("ready", ""), false);
-  assert.equal(validateAnswer("unknown", "ja"), false);
-});
-
-test("blackout finishes automatically within a few seconds", () => {
-  assert.equal(TOTAL_STEPS, 10);
-  assert.ok(BLACKOUT_MS >= 2000 && BLACKOUT_MS <= 5000);
-});
-
-test("link preview does not spoil the present or disable phone zoom", async () => {
+test("de startsite spoilt de match niet in de linkpreview", async () => {
   const html = await readFile(new URL("index.html", import.meta.url), "utf8");
   assert.doesNotMatch(html, /KAA|Antwerp|27 december|18u30/i);
   assert.doesNotMatch(html, /user-scalable=no|maximum-scale=1/);
   assert.match(html, /noindex, nofollow/);
   assert.match(html, /lang="nl"/);
+});
+
+test("de pagina gebruikt geen externe trackers, fonts of scripts", async () => {
+  const html = await readFile(new URL("index.html", import.meta.url), "utf8");
+  const app = await readFile(new URL("app.mjs", import.meta.url), "utf8");
+  assert.doesNotMatch(html, /https?:\/\//i);
+  assert.doesNotMatch(app, /fetch\(|XMLHttpRequest|gtag|analytics/i);
 });

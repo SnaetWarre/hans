@@ -1,32 +1,34 @@
-# Hans present
+# Hans-cadeau
 
-A Dutch Christmas present unwrapping page. Plain HTML, CSS, and JavaScript;
-no build, runtime dependencies, accounts, analytics, or stored answers.
+Een opzettelijk simpele, lompe en lichtjes spammy Nederlandse cadeausite.
+Gewoon statische HTML, CSS en JavaScript. Geen build, geen dependencies, geen
+accounts, geen analytics en niets wordt opgeslagen.
 
-## Run locally
+## Lokaal starten
 
-Requires Python 3 to serve the files and Node.js 20+ for the tests.
+Python 3 serveert de site en Node.js 20+ voert de tests uit.
 
 ```sh
 npm start
 npm test
 ```
 
-Open http://localhost:4173. The ten-step flow starts again on refresh or
-with “Nog eens uitpakken” after the reveal. The black screen lasts 3.6 seconds;
-it does not switch off the phone. Match details follow the gift giver's brief.
+Open http://localhost:4173. De flow is bewust kort: een paar overduidelijke
+knoppen, een irritante valse spamcontrole, een nepdownload, één reclameblok en
+daarna de eigenlijke onthulling.
 
-## Publish
+## Publiceren
 
-GitHub Pages serves the root files directly from `main` / `(root)` with
-“Deploy from a branch” as its source. Merging to `main` publishes the page;
-the workflow only runs validation tests. `.nojekyll` skips Jekyll processing.
-The URL, title, and link preview deliberately do not mention the match.
-The page asks search engines not to index it; the source itself is public.
+GitHub Pages serveert de bestanden in de root rechtstreeks vanuit `main` /
+`(root)` met “Deploy from a branch” als bron. Een merge naar `main` publiceert
+de pagina. `.nojekyll` slaat Jekyll-verwerking over.
 
-## Phone checks
+De titel en linkpreview vermelden de voetbalmatch niet, zodat QR-code en doos
+hun verrassing behouden. De pagina vraagt zoekmachines om ze niet te indexeren;
+de bron zelf is wel publiek.
 
-Try the whole flow at 320px and 390px widths, with the keyboard open on name
-and postcode fields. Check wrong and empty inputs, all three knots, the terms
-checkbox, blackout, reveal, and replay. Reduced-motion settings disable the
-short screen transitions. Long screens scroll rather than clipping buttons.
+## Telefooncontrole
+
+Probeer de volledige flow op een smalle telefoonbreedte. Controleer de knoppen,
+de verkeerde “nee”-knop, de nepdownload, het reclamescherm, de onthulling en
+de resetknop. De meeste flitsanimaties stoppen bij reduced-motion-instellingen.
