@@ -7,7 +7,8 @@ test("het cadeau heeft genoeg irritante knoppen zonder echt moeilijk te zijn", (
   assert.equal(TOTAL_CLICKS, 8);
   assert.ok(DOWNLOAD_MS >= 1000 && DOWNLOAD_MS <= 2500);
   assert.match(schermVoor("cookies"), /zelfde resultaat/);
-  assert.match(schermVoor("captcha"), /Windows-update/);
+  assert.match(schermVoor("boete"), /verkeersovertreding/);
+  assert.match(schermVoor("bezwaar"), /afgewezen/);
   assert.match(schermVoor("knopjacht"), /NIET KLIKKEN/);
 });
 
