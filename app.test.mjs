@@ -1,20 +1,31 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { DOWNLOAD_MS, TOTAL_CLICKS, schermVoor } from "./app.mjs";
+import { DOWNLOAD_MS, TOTAL_CLICKS, schermVoor, validateAnswer } from "./app.mjs";
 
-test("het cadeau blijft een korte, irritante klikflow", () => {
-  assert.equal(TOTAL_CLICKS, 3);
+test("het cadeau heeft genoeg irritante knoppen zonder echt moeilijk te zijn", () => {
+  assert.equal(TOTAL_CLICKS, 8);
   assert.ok(DOWNLOAD_MS >= 1000 && DOWNLOAD_MS <= 2500);
+  assert.match(schermVoor("cookies"), /zelfde resultaat/);
+  assert.match(schermVoor("captcha"), /Windows-update/);
+  assert.match(schermVoor("knopjacht"), /NIET KLIKKEN/);
 });
 
-test("de onthulling verraadt de voetbalwedstrijd", () => {
+test("de makkelijke antwoorden blijven vergevingsgezind", () => {
+  for (const answer of ["Hans", "hans", " HANS "]) assert.equal(validateAnswer("naam", answer), true);
+  for (const answer of ["2", " twee ", "TWEE"]) assert.equal(validateAnswer("wiskunde", answer), true);
+  assert.equal(validateAnswer("naam", "Warre"), false);
+  assert.equal(validateAnswer("wiskunde", "3"), false);
+});
+
+test("de onthulling verraadt de voetbalwedstrijd en het logo", () => {
   const cadeau = schermVoor("cadeau");
   assert.match(cadeau, /TADAAA/i);
   assert.match(cadeau, /KAA GENT/i);
   assert.match(cadeau, /ROYAL ANTWERP FC/i);
   assert.match(cadeau, /27 december/);
   assert.match(cadeau, /18u30/);
+  assert.match(cadeau, /kaa-gent-logo\.svg/);
 });
 
 test("de startsite spoilt de match niet in de linkpreview", async () => {
@@ -29,5 +40,5 @@ test("de pagina gebruikt geen externe trackers, fonts of scripts", async () => {
   const html = await readFile(new URL("index.html", import.meta.url), "utf8");
   const app = await readFile(new URL("app.mjs", import.meta.url), "utf8");
   assert.doesNotMatch(html, /https?:\/\//i);
-  assert.doesNotMatch(app, /fetch\(|XMLHttpRequest|gtag|analytics/i);
+  assert.doesNotMatch(app, /https?:\/\/|fetch\(|XMLHttpRequest|gtag|analytics/i);
 });
