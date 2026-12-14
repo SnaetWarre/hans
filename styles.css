@@ -214,9 +214,8 @@ input[aria-invalid="true"] {
 h1 {
   margin: .4rem 0 1rem;
   color: blue;
-  font-size: clamp(2rem, 7vw, 4.5rem);
+  font-size: clamp(2rem, 8vw, 4.5rem);
   line-height: .95;
-  overflow-wrap: anywhere;
   text-transform: uppercase;
   text-shadow: 3px 3px 0 yellow;
 }
