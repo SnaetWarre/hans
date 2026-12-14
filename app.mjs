@@ -257,7 +257,7 @@ if (typeof document !== "undefined") {
     if (!validateAnswer(kind, input.value)) {
       const fout = form.querySelector("#fout");
       const antwoorden = {
-        naam: "Fout. Deze website heet letterlijk “Hans heeft gewonnen”.",
+        naam: "Fout. Deze website heet letterlijk 'Hans heeft gewonnen'.",
         wiskunde: "Wow. Fout. Misschien ben je toch een robot.",
       };
       fout.textContent = antwoorden[kind];
