@@ -16,15 +16,14 @@ const startScherm = `
   <button type="button" data-actie="start">TOON MIJN CADEAU NU!!!</button>
 `;
 
-function invulScherm(kind, titel, tekst, label, hint, knop) {
+function invulScherm(kind, titel, tekst, label, knop) {
   return `
     <p class="knipper">EVEN SERIEUS!!!</p>
     <h1>${titel}</h1>
     <p>${tekst}</p>
     <form data-kind="${kind}" novalidate>
       <label for="antwoord">${label}</label>
-      <input id="antwoord" name="antwoord" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-describedby="hint fout">
-      <p id="hint" class="hint">${hint}</p>
+      <input id="antwoord" name="antwoord" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-describedby="fout">
       <p id="fout" class="fout" role="alert" hidden></p>
       <button type="submit">${knop}</button>
     </form>
@@ -36,9 +35,8 @@ const schermen = {
   naam: invulScherm(
     "naam",
     "Bijna daar. Nee, echt bijna.",
-    "Onze zeer dure server moet eerst weten wie er klikt. De server is een laptop uit 2014, maar dat doet er niet toe.",
+    "Onze zeer dure server moet eerst weten wie er klikt. De server is een laptop uit de jaren 90, maar dat doet er niet toe.",
     "Wat is je voornaam?",
-    "Het rijmt op Hans. Het is Hans.",
     "KONTROLEER MIJN IDENTITEIT"
   ),
   wiskunde: invulScherm(
@@ -46,7 +44,6 @@ const schermen = {
     "Nog één moeilijke vraag.",
     "Deze is wetenschappelijk nodig. Waarom? Omdat het kan.",
     "Hoeveel is 1 + 1?",
-    "Het antwoord is niet “veel stress”.",
     "BEREKEN MIJN CADEAU"
   ),
   cookies: `
@@ -56,17 +53,21 @@ const schermen = {
     <button type="button" data-actie="cookies">ALLE COOKIES ACCEPTEREN</button>
     <button type="button" class="secundair" data-actie="cookies">ALLE COOKIES WEIGEREN<br><small>(zelfde resultaat)</small></button>
   `,
-  captcha: `
-    <p class="knipper">ANTI-ROBOT!!!</p>
-    <h1>Klik op het enige echte cadeau.</h1>
-    <p>De andere twee zijn geen cadeau. Eén daarvan is zelfs erger dan geen cadeau.</p>
-    <div class="captcha-grid">
-      <button type="button" class="captcha" data-captcha="boete">Een verkeersboete</button>
-      <button type="button" class="captcha" data-captcha="doos">Een verdacht grote doos</button>
-      <button type="button" class="captcha" data-captcha="update">Een Windows-update</button>
+  boete: `
+    <p class="knipper">OFFICIËLE MELDING!!!</p>
+    <h1>U heeft een boete.</h1>
+    <p>U zou gisteren een verkeersovertreding hebben gereden. Deze boete moet eerst betwist worden.</p>
+    <div class="boete">
+      <b>€87,40</b>
+      <span>32 km/u in een zone 30</span>
     </div>
-    <p class="fout" role="alert" hidden></p>
-    <button type="button" class="secundair" data-actie="verder" hidden>DAT WAS DUIDELIJK. VERDER.</button>
+    <button type="button" data-actie="betwist">BOETE BETWISTEN</button>
+  `,
+  bezwaar: `
+    <p class="knipper">BESLISSING!!!</p>
+    <h1>Uw bezwaar is afgewezen.</h1>
+    <p>Er is geen bewijs nodig. U mag wel verder.</p>
+    <button type="button" data-actie="verder">VERDER</button>
   `,
   knopjacht: `
     <p class="knipper">HEEL SIMPEL!!!</p>
@@ -90,7 +91,6 @@ const schermen = {
     <p class="knipper">LAATSTE RECLAME!!!</p>
     <h1>Nog één advertentie. Echt de laatste.</h1>
     <p>Je bent nu officieel 87% cadeau. Dat is niet hoe cadeaus werken, maar toch.</p>
-    <p class="ragequote">“WAAR IS MIJN CADEAU MAN?”<br>— jij, waarschijnlijk, binnen 20 seconden</p>
     <div class="fakepopup">
       <button type="button" class="nepkruis boven" data-actie="nepkruis" aria-label="Nepkruisje">×</button>
       <b>SPECIAAL AANBOD!!!</b>
@@ -188,7 +188,8 @@ if (typeof document !== "undefined") {
     const actie = knop.dataset.actie;
 
     if (actie === "start") render("naam");
-    if (actie === "cookies") render("captcha");
+    if (actie === "cookies") render("boete");
+    if (actie === "betwist") render("bezwaar");
     if (actie === "verder") render("knopjacht");
     if (actie === "ontwijk") {
       if (ontwekingen >= 4) render("downloaden");
@@ -201,25 +202,6 @@ if (typeof document !== "undefined") {
       annuleringen = 0;
       nepgesloten = 0;
       render("start");
-    }
-
-    if (knop.dataset.captcha) {
-      const gekozen = knop.dataset.captcha;
-      if (gekozen === "doos") {
-        knop.classList.add("juist");
-        scherm.querySelectorAll(".captcha").forEach((andere) => {
-          if (andere !== knop) andere.disabled = true;
-        });
-        const verder = scherm.querySelector("[data-actie='verder']");
-        verder.hidden = false;
-        zetFout("Correct. Jammer genoeg betekent dat dat er nog meer knoppen aankomen.");
-      } else {
-        const antwoorden = {
-          boete: "Een verkeersboete is geen cadeau. Ook al zit ze in een envelop.",
-          update: "Een Windows-update is eerder een bedreiging dan een cadeau.",
-        };
-        zetFout(antwoorden[gekozen]);
-      }
     }
 
     if (actie === "lokknop") {
@@ -275,7 +257,7 @@ if (typeof document !== "undefined") {
     if (!validateAnswer(kind, input.value)) {
       const fout = form.querySelector("#fout");
       const antwoorden = {
-        naam: "Fout. Deze website heet letterlijk “Hans heeft gewonnen”.",
+        naam: "Fout. Deze website heet letterlijk 'Hans heeft gewonnen'.",
         wiskunde: "Wow. Fout. Misschien ben je toch een robot.",
       };
       fout.textContent = antwoorden[kind];

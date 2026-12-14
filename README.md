@@ -14,8 +14,9 @@ npm test
 ```
 
 Open http://localhost:4173. De flow is bewust simpel maar irritant: makkelijke
-invulvragen, nutteloze cookies, een foute captcha, een weglopende knop, een
-nepdownload met nutteloze annuleerknop, nepkruisjes en daarna de eigenlijke
+invulvragen, nutteloze cookies, een nepboete met afgewezen bezwaar, een
+weglopende knop, een nepdownload met nutteloze annuleerknop, nepkruisjes en
+daarna de eigenlijke
 onthulling. Het KAA Gent-logo is een opzettelijk knoeiselachtige nabootsing,
 geen officieel clubbestand.
 
@@ -32,6 +33,6 @@ de bron zelf is wel publiek.
 ## Telefooncontrole
 
 Probeer de volledige flow op een smalle telefoonbreedte. Controleer foute en
-juiste invulvelden, beide cookieknoppen, foute en juiste captcha, de weglopende
-knop, de annuleerknop, nepkruisjes, de onthulling en de resetknop. De meeste
+juiste invulvelden, beide cookieknoppen, de nepboete en het bezwaar, de
+weglopende knop, de annuleerknop, nepkruisjes, de onthulling en de resetknop. De meeste
 flitsanimaties stoppen bij reduced-motion-instellingen.

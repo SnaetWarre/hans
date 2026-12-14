@@ -7,7 +7,8 @@ test("het cadeau heeft genoeg irritante knoppen zonder echt moeilijk te zijn", (
   assert.equal(TOTAL_CLICKS, 8);
   assert.ok(DOWNLOAD_MS >= 1000 && DOWNLOAD_MS <= 2500);
   assert.match(schermVoor("cookies"), /zelfde resultaat/);
-  assert.match(schermVoor("captcha"), /Windows-update/);
+  assert.match(schermVoor("boete"), /verkeersovertreding/);
+  assert.match(schermVoor("bezwaar"), /afgewezen/);
   assert.match(schermVoor("knopjacht"), /NIET KLIKKEN/);
 });
 
@@ -41,4 +42,6 @@ test("de pagina gebruikt geen externe trackers, fonts of scripts", async () => {
   const app = await readFile(new URL("app.mjs", import.meta.url), "utf8");
   assert.doesNotMatch(html, /https?:\/\//i);
   assert.doesNotMatch(app, /https?:\/\/|fetch\(|XMLHttpRequest|gtag|analytics/i);
+  assert.doesNotMatch(app, /[—–]/);
+  assert.doesNotMatch(app, /rijmt op Hans|veel stress|WAAR IS MIJN CADEAU MAN/i);
 });

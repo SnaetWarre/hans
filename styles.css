@@ -69,27 +69,20 @@ input[aria-invalid="true"] {
   background: #ffd1d1;
 }
 
-.hint {
-  margin-block: .45rem 0;
-  color: #555;
-  font-size: .9rem;
-  font-style: italic;
-}
-
-.captcha-grid {
+.boete {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
-  gap: .75rem;
+  gap: .2rem;
+  margin-block: 1rem;
+  padding: 1rem;
+  border: 4px double red;
+  background: #f5f5f5;
+  text-align: center;
+  transform: rotate(1deg);
 }
 
-.captcha {
-  min-height: 5.5rem;
-  background: #00a6ff;
-  font-size: 1rem;
-}
-
-.captcha.juist {
-  background: #00aa00;
+.boete b {
+  color: red;
+  font-size: 2rem;
 }
 
 .jachtzone {
@@ -135,16 +128,6 @@ input[aria-invalid="true"] {
 .annuleerstatus,
 .logouitleg {
   color: #555;
-}
-
-.ragequote {
-  padding: .7rem;
-  border: 3px dashed black;
-  background: #ffd1d1;
-  color: red;
-  font-weight: 900;
-  text-align: center;
-  transform: rotate(1deg);
 }
 
 .clublogo {
