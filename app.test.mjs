@@ -42,4 +42,6 @@ test("de pagina gebruikt geen externe trackers, fonts of scripts", async () => {
   const app = await readFile(new URL("app.mjs", import.meta.url), "utf8");
   assert.doesNotMatch(html, /https?:\/\//i);
   assert.doesNotMatch(app, /https?:\/\/|fetch\(|XMLHttpRequest|gtag|analytics/i);
+  assert.doesNotMatch(app, /[—–]/);
+  assert.doesNotMatch(app, /rijmt op Hans|veel stress|WAAR IS MIJN CADEAU MAN/i);
 });
