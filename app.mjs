@@ -164,8 +164,10 @@ if (typeof document !== "undefined") {
     const maxBoven = Math.max(marge, (zone?.clientHeight ?? 0) - knop.offsetHeight - schaduw - marge);
     const links = marge + Math.floor(Math.random() * Math.max(1, maxLinks - marge + 1));
     const boven = marge + Math.floor(Math.random() * Math.max(1, maxBoven - marge + 1));
-    knop.style.insetInlineStart = `${links}px`;
-    knop.style.insetBlockStart = `${boven}px`;
+    const breedte = knop.offsetWidth + schaduw + marge;
+    const hoogte = knop.offsetHeight + schaduw + marge;
+    knop.style.insetInlineStart = `clamp(${marge}px, ${links}px, max(${marge}px, calc(100% - ${breedte}px)))`;
+    knop.style.insetBlockStart = `clamp(${marge}px, ${boven}px, max(${marge}px, calc(100% - ${hoogte}px)))`;
     const status = scherm.querySelector(".jachtstatus");
     const reacties = [
       "Knopstatus: de knop is bang geworden.",
