@@ -3,9 +3,10 @@
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: "Comic Sans MS", "Comic Sans", cursive;
+  font-family: "Comic Sans MS", "Comic Sans", "Trebuchet MS", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
   color: black;
   background: repeating-linear-gradient(45deg, yellow 0 24px, #ffe600 24px 48px);
+  -webkit-text-size-adjust: 100%;
 }
 
 button {
@@ -21,7 +22,9 @@ button {
   font: inherit;
   font-size: 1.2rem;
   font-weight: 900;
+  line-height: 1.25;
   text-transform: uppercase;
+  overflow-wrap: break-word;
   cursor: pointer;
 }
 
@@ -112,8 +115,8 @@ input[aria-invalid="true"] {
 }
 
 .lokknop {
-  inset-inline-start: 50%;
-  inset-block-start: 70%;
+  inset-inline-end: 6%;
+  inset-block-end: 10%;
   background: black;
 }
 
@@ -212,17 +215,19 @@ input[aria-invalid="true"] {
 }
 
 h1 {
-  margin: .4rem 0 1rem;
+  margin: .5rem 0 1rem;
   color: blue;
-  font-size: clamp(2rem, 8vw, 4.5rem);
-  line-height: .95;
+  font-size: clamp(1.65rem, 6.5vw, 4.2rem);
+  line-height: 1.1;
   text-transform: uppercase;
   text-shadow: 3px 3px 0 yellow;
+  overflow-wrap: break-word;
 }
 
 p {
   font-size: 1.15rem;
-  line-height: 1.45;
+  line-height: 1.5;
+  overflow-wrap: break-word;
 }
 
 .knipper {
@@ -238,7 +243,8 @@ p {
 .klein {
   margin-bottom: 0;
   color: #555;
-  font-size: .75rem;
+  font-size: .85rem;
+  line-height: 1.35;
   text-align: center;
 }
 
@@ -271,7 +277,7 @@ p {
 
 .fakepopup {
   margin: 1rem 0;
-  padding: 1rem;
+  padding: 1rem 3.1rem 1.25rem;
   border: 4px double red;
   background: yellow;
   transform: rotate(-1.5deg);
@@ -287,8 +293,8 @@ p {
 .match strong {
   display: block;
   color: blue;
-  font-size: clamp(1.8rem, 6vw, 3.2rem);
-  line-height: 1;
+  font-size: clamp(1.5rem, 6vw, 3.2rem);
+  line-height: 1.15;
 }
 
 .match span {
@@ -302,7 +308,8 @@ p {
 .datum {
   margin-bottom: 0;
   color: red;
-  font-size: 2rem;
+  font-size: clamp(1.45rem, 5.5vw, 2rem);
+  line-height: 1.2;
   font-weight: 900;
   text-align: center;
 }
@@ -366,6 +373,10 @@ p {
 }
 
 @media (max-width: 760px) {
+  .spambar {
+    font-size: 1.05rem;
+  }
+
   .pagina {
     grid-template-columns: 1fr;
   }
@@ -376,6 +387,22 @@ p {
 
   .doos {
     box-shadow: 7px 7px 0 blue;
+  }
+
+  p {
+    font-size: 1.05rem;
+  }
+
+  button {
+    font-size: 1.05rem;
+    padding: .9rem .85rem;
+  }
+
+  .ontwijk,
+  .lokknop {
+    min-width: 0;
+    padding: .7rem .85rem;
+    font-size: .95rem;
   }
 }
 

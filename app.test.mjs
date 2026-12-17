@@ -39,9 +39,17 @@ test("de startsite spoilt de match niet in de linkpreview", async () => {
 
 test("de pagina gebruikt geen externe trackers, fonts of scripts", async () => {
   const html = await readFile(new URL("index.html", import.meta.url), "utf8");
+  const css = await readFile(new URL("styles.css", import.meta.url), "utf8");
   const app = await readFile(new URL("app.mjs", import.meta.url), "utf8");
   assert.doesNotMatch(html, /https?:\/\//i);
+  assert.doesNotMatch(css, /https?:\/\//i);
   assert.doesNotMatch(app, /https?:\/\/|fetch\(|XMLHttpRequest|gtag|analytics/i);
   assert.doesNotMatch(app, /[—–]/);
   assert.doesNotMatch(app, /rijmt op Hans|veel stress|WAAR IS MIJN CADEAU MAN/i);
+});
+
+test("de mobiele fallback vermijdt onleesbare cursive-fonts", async () => {
+  const css = await readFile(new URL("styles.css", import.meta.url), "utf8");
+  assert.doesNotMatch(css, /\bcursive\b/i);
+  assert.match(css, /font-family:[^;]*sans-serif/i);
 });

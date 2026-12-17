@@ -156,10 +156,18 @@ if (typeof document !== "undefined") {
     if (nu - laatsteOntwijking < 250) return;
     laatsteOntwijking = nu;
     ontwekingen += 1;
-    const links = 4 + Math.floor(Math.random() * 38);
-    const boven = 4 + Math.floor(Math.random() * 40);
-    knop.style.insetInlineStart = `${links}%`;
-    knop.style.insetBlockStart = `${boven}%`;
+    if (ontwekingen === 4) knop.textContent = "OKÉ. KLIK DAN.";
+    const zone = knop.parentElement;
+    const marge = 10;
+    const schaduw = 6;
+    const maxLinks = Math.max(marge, (zone?.clientWidth ?? 0) - knop.offsetWidth - schaduw - marge);
+    const maxBoven = Math.max(marge, (zone?.clientHeight ?? 0) - knop.offsetHeight - schaduw - marge);
+    const links = marge + Math.floor(Math.random() * Math.max(1, maxLinks - marge + 1));
+    const boven = marge + Math.floor(Math.random() * Math.max(1, maxBoven - marge + 1));
+    const breedte = knop.offsetWidth + schaduw + marge;
+    const hoogte = knop.offsetHeight + schaduw + marge;
+    knop.style.insetInlineStart = `clamp(${marge}px, ${links}px, max(${marge}px, calc(100% - ${breedte}px)))`;
+    knop.style.insetBlockStart = `clamp(${marge}px, ${boven}px, max(${marge}px, calc(100% - ${hoogte}px)))`;
     const status = scherm.querySelector(".jachtstatus");
     const reacties = [
       "Knopstatus: de knop is bang geworden.",
@@ -168,7 +176,6 @@ if (typeof document !== "undefined") {
       "Knopstatus: oké, de knop heeft opgegeven.",
     ];
     status.textContent = reacties[Math.min(ontwekingen - 1, reacties.length - 1)];
-    if (ontwekingen === 4) knop.textContent = "OKÉ. KLIK DAN.";
   }
 
   scherm.addEventListener("pointerover", (event) => {
